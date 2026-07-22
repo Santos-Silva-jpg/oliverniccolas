@@ -1,0 +1,175 @@
+:root{
+  --bg-page:#232220;
+  --bg-sidebar:#1c1b19;
+  --surface-card:#2a2926;
+  --border:#3a3936;
+  --text-primary:#e7e4de;
+  --text-secondary:#9c9992;
+  --text-muted:#6f6c66;
+  --accent:#a3b8cc;
+  --accent-soft:#3a4348;
+  --logo:#c9c2b4;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  
+  font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:var(--bg-page);
+  color:var(--text-primary);
+  display:flex;
+  min-height:100vh;
+}
+
+
+a{color:var(--accent); text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  flex-shrink:0;
+  background:var(--bg-sidebar);
+  border-right:1px solid var(--border);
+  padding:32px 24px;
+  display:flex;
+  flex-direction:column;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:40px;
+}
+.logo-circle img{
+  width:52px; height:52px;
+  border-radius:50%;
+  background:var(--surface-card);
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:Georgia, serif;
+  font-size:24px;
+  color:var(--logo);
+}
+.brand-name{
+  font-family:Georgia, serif;
+  font-size:19px;
+  color:var(--text-primary);
+  letter-spacing:0.3px;
+}
+nav{flex:1;}
+.nav-item{
+  animation: fadeIn 0.4s ease-in-out;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:11px 12px;
+  border-radius:8px;
+  color:var(--text-secondary);
+  font-size:13px;
+  letter-spacing:0.6px;
+  margin-bottom:2px;
+  cursor:pointer;
+}
+.nav-item:hover{ background:var(--surface-card); color:var(--text-primary); }
+.nav-item.active{ background:var(--surface-card); color:var(--text-primary); border-left:2px solid var(--accent); padding-left:10px;}
+.nav-icon{
+  width:28px; height:28px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px;
+  flex-shrink:0;
+}
+.socials{
+  display:flex; gap:10px;
+  padding-top:20px;
+  filter: invert(100);
+}
+.social-icon img{
+  width:34px; height:34px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--text-secondary);
+  font-size:14px;
+}
+
+/* Main */
+.main{flex:1; display:flex; flex-direction:column;}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 40px;
+  border-bottom:1px solid var(--border);
+}
+.topbar .posts-link{ font-size:14px; color:var(--text-secondary); }
+.search{
+  background:var(--bg-page);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:8px 18px;
+  color:var(--text-muted);
+  font-size:13px;
+  width:280px;
+}
+
+.content{ padding:48px 60px; max-width:980px; }
+.page-title{
+  font-family:Georgia, serif;
+  font-size:28px;
+  text-align:center;
+  color:var(--text-primary);
+  margin-bottom:36px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+
+.post{
+  display:flex;
+  gap:px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+  text-align:center;
+}
+.post:hover{ background:var(--surface-card); color:var(--text-primary); }
+.post.active{ background:var(--surface-card); color:var(--text-primary); border-left:2px solid var(--accent); padding-left:10px;}
+.post:first-child{ padding-top:0; }
+.post-body{flex:1; min-width:0;}
+.post-title{
+  font-family:Georgia, serif;
+  font-size:18px;
+  margin-bottom:8px;
+}
+.post-desc{
+  font-size:14px;
+  color:var(--text-primary);
+  opacity:0.85;
+  margin-bottom:14px;
+}
+.post-meta{
+  font-size:12.5px;
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.post-thumb{
+  width:250px;
+  height:249px;
+  flex-shrink:0;
+  border-radius:6px;
+  background:var(--surface-card);
+  border:2px solid var(--border);
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+}
+
+@media (max-width:760px){
+  .sidebar{display:none;}
+  .content{padding:32px 20px;}
+  .post{flex-direction:column;}
+  .post-thumb{width:100%; height:180px;}
+}
