@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OliverDev — Você pede um app, eu resolvo</title>
+<meta name="description" content="Software sob medida por mensalidade. Me conte o problema do seu negócio, eu construo o app, coloco no ar e cuido de tudo.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f4bff'/><text x='50' y='70' font-size='62' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#0f1623; --muted:#586174; --line:#e2e5ec; --accent:#2f4bff; --accent-ink:#ffffff; --soft:#f4f6fb;
+    --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0b0d12; --ink:#eef0f6; --muted:#98a1b5; --line:#222838; --accent:#7d90ff; --accent-ink:#0b0d12; --soft:#12151d}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+  /* Cabeçalho */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;height:4.25rem}
+  .logo{font-weight:700;letter-spacing:-.03em;text-decoration:none;font-size:1.2rem}
+  .bar nav{display:flex;align-items:center;gap:1.5rem}
+  .bar nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .bar nav a:hover{color:var(--ink)}
+  .bar nav a.btn{color:var(--accent-ink)}
+
+  /* Botões */
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.85rem 1.5rem;border-radius:.6rem;text-decoration:none;font-weight:500;font-size:1rem;border:1px solid var(--accent);font-family:inherit;cursor:pointer;transition:transform .2s,filter .2s}
+  .btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);filter:none}
+  .btn.sm{padding:.55rem 1.1rem;font-size:.95rem}
+
+  /* Hero */
+  .hero{padding:6.5rem 0 5.5rem}
+  h1{font-size:clamp(2.9rem,10vw,6.75rem);line-height:.98;letter-spacing:-.045em;font-weight:500;margin:0 0 2rem}
+  h1 span{display:block}
+  h1 .l1{color:var(--muted)}
+  .hero p{font-size:clamp(1.1rem,3.6vw,1.3rem);color:var(--muted);max-width:34rem;margin:0 0 2.5rem}
+  .hero p b{color:var(--ink);font-weight:500}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .cta-row small{color:var(--muted);flex-basis:100%;margin-top:.75rem}
+
+  /* Seções */
+  section{padding:5rem 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.75rem,5.5vw,2.75rem);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:0 0 3rem;max-width:20ch}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;counter-reset:s;padding:0;margin:0;list-style:none}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:block;color:var(--accent);font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:.9rem}
+  .steps b{display:block;font-size:1.25rem;font-weight:500;margin-bottom:.35rem}
+  .steps span{color:var(--muted)}
+
+  .rows > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.5rem 2.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+  .rows > div:first-child{border-top:1px solid var(--line)}
+  .rows h3{margin:0;font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+  .rows p{margin:0;color:var(--muted)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+  .chips span{padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+
+  details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);transition:transform .25s;flex-shrink:0}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:.8rem 0 0;max-width:38rem}
+
+  /* Chamada final */
+  .final{text-align:left}
+  .final h2{max-width:14ch;font-size:clamp(2.4rem,8vw,4.75rem);line-height:1;margin-bottom:1.25rem}
+  .final p{color:var(--muted);max-width:30rem;margin:0 0 2rem;font-size:1.15rem}
+  .contacts{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;color:var(--muted)}
+  .contacts a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .contacts a:hover{color:var(--ink);border-color:var(--ink)}
+
+  footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+  /* WhatsApp flutuante (mobile) */
+  .fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+  /* Animações de rolagem (só quando JS ativo) */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .hero .reveal{transform:translateY(40px)}
+
+  @media (max-width:720px){
+    .wrap{padding:0 1.25rem}
+    .bar nav a:not(.btn){display:none}
+    .hero{padding:3.5rem 0 3.5rem}
+    section{padding:3.5rem 0}
+    h2{margin-bottom:2rem}
+    .steps{grid-template-columns:1fr;gap:2rem}
+    .rows > div{grid-template-columns:1fr}
+    .cta-row .btn{flex:1 1 100%;text-align:center}
+    .fab{display:inline-block}
+    .js .reveal{transform:translateY(20px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<header id="topo">
+  <div class="wrap bar">
+    <a class="logo" href="#">OliverDev</a>
+    <nav>
+      <a href="#como">Como funciona</a>
+      <a href="#faco">O que eu faço</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn sm" href="https://wa.me/5579996447644?text=Ol%C3%A1%2C%20Oliver!%20Quero%20pedir%20um%20app." target="_blank" rel="noopener">Pedir um app</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>
+      <span class="l1 reveal">Você pede um app.</span>
+      <span class="reveal" style="--d:.2s">Eu resolvo.</span>
+    </h1>
+    <p class="reveal" style="--d:.4s">Conte o problema do seu negócio. <b>Eu construo o software, coloco no ar e cuido de tudo</b> por uma mensalidade. Sem equipe, sem servidor, sem dor de cabeça.</p>
+    <div class="cta-row reveal" style="--d:.55s">
+      <a class="btn" href="https://wa.me/5579996447644?text=Ol%C3%A1%2C%20Oliver!%20Quero%20pedir%20um%20app." target="_blank" rel="noopener">Pedir meu app no WhatsApp</a>
+      <a class="btn ghost" href="#como">Ver como funciona</a>
+      <small>Orçamento sem compromisso, com resposta em até 24 horas.</small>
+    </div>
+  </div>
+
+  <section id="como">
+    <h2 class="reveal">Do pedido ao app no ar em três passos.</h2>
+    <ol class="steps">
+      <li class="reveal"><b>Conte sua ideia</b><span>Mande uma mensagem explicando o que você precisa. Pode ser bem simples.</span></li>
+      <li class="reveal" style="--d:.12s"><b>Eu construo</b><span>Você recebe uma proposta com prazo e valor. Aprovou, eu começo e te mostro o andamento.</span></li>
+      <li class="reveal" style="--d:.24s"><b>Use e pague por mês</b><span>O app fica no ar, hospedado e com suporte. Você só paga a mensalidade.</span></li>
+    </ol>
+  </section>
+
+  <section id="faco">
+    <h2 class="reveal">Tudo incluso na mensalidade.</h2>
+    <div class="rows">
+      <div class="reveal"><h3>Desenvolvimento sob medida</h3><p>O app é feito para o seu processo, não o contrário.</p></div>
+      <div class="reveal"><h3>Hospedagem e segurança</h3><p>Seu app fica online 24 horas, com backup e certificado de segurança.</p></div>
+      <div class="reveal"><h3>Suporte direto comigo</h3><p>Deu problema? Chame no WhatsApp e fale com quem programou.</p></div>
+      <div class="reveal"><h3>Ajustes e melhorias</h3><p>O negócio muda, o app acompanha. Peça mudanças quando precisar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Que tipo de app eu faço?</h2>
+    <div class="chips">
+      <span class="reveal">Agendamento online</span>
+      <span class="reveal" style="--d:.06s">Controle de estoque</span>
+      <span class="reveal" style="--d:.12s">Painéis e relatórios</span>
+      <span class="reveal" style="--d:.18s">Cadastro de clientes</span>
+      <span class="reveal" style="--d:.24s">Automação de tarefas</span>
+      <span class="reveal" style="--d:.30s">Catálogo e pedidos</span>
+      <span class="reveal" style="--d:.36s">Sites e landing pages</span>
+      <span class="reveal" style="--d:.42s">Outra ideia? Me conte</span>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <h2 class="reveal">Dúvidas frequentes</h2>
+    <div class="reveal">
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Depende do que você precisa. Me conte a ideia e eu mando o valor da mensalidade em até 24 horas, sem compromisso.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo leva para ficar pronto?</summary>
+        <p>Apps simples saem em poucos dias. Os maiores levam algumas semanas. Você recebe o prazo antes de aprovar.</p>
+      </details>
+      <details>
+        <summary>Posso cancelar quando quiser?</summary>
+        <p>Pode. Não há fidelidade. É só avisar e o cancelamento vale a partir do próximo ciclo.</p>
+      </details>
+      <details>
+        <summary>O app é meu?</summary>
+        <p>Seus dados são sempre seus e você pode exportá-los a qualquer momento. As condições do código ficam combinadas na proposta.</p>
+      </details>
+      <details>
+        <summary>Preciso entender de tecnologia?</summary>
+        <p>Não. Você explica o problema com suas palavras e eu cuido de toda a parte técnica.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final" id="contato">
+    <h2 class="reveal">Qual problema eu resolvo para você?</h2>
+    <p class="reveal" style="--d:.1s">Mande uma mensagem agora. Eu respondo, entendo o que você precisa e te passo o orçamento.</p>
+    <div class="reveal" style="--d:.2s">
+      <a class="btn" href="https://wa.me/5579996447644?text=Ol%C3%A1%2C%20Oliver!%20Quero%20pedir%20um%20app." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+    <div class="contacts reveal" style="--d:.3s">
+      <a href="https://wa.me/5579996447644" target="_blank" rel="noopener">(79) 99644-7644</a>
+      <a href="mailto:oliver.niccolasw@gmail.com">oliver.niccolasw@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="ano"></span> OliverDev. Todos os direitos reservados.</div>
+</footer>
+
+<a class="btn fab" href="https://wa.me/5579996447644?text=Ol%C3%A1%2C%20Oliver!%20Quero%20pedir%20um%20app." target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // Sombra/linha no cabeçalho ao rolar
+  const head = document.querySelector("header");
+  const onScroll = () => head.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  // Animações ao rolar a página
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>
